@@ -7,8 +7,10 @@ Ink still runs in Node. The plugin replaces terminal `stdin/stdout/stderr` with 
 ## Install
 
 ```sh
-pnpm add -D freewind-vite-ink-preview-plugin
+pnpm add -D github:freewind/freewind-vite-ink-preview-plugin#master
 ```
+
+This installs the latest `master` branch directly from GitHub. The package exports `src/` directly, does not depend on `dist/`, and is meant to be consumed by Vite.
 
 ## Vite Config
 
@@ -29,6 +31,14 @@ export default defineConfig({
 ```
 
 Open `/__ink-preview`.
+
+## Options
+
+- `stories`: required story module path
+- `watch`: optional file or directory paths that should reset preview sessions on change
+- `route`: preview page route, default `/__ink-preview`
+- `apiRoute`: preview API route, default `${route}/api`
+- `defaultColumns`: initial terminal width, clamped to `40..200`, default `100`
 
 ## Stories
 
